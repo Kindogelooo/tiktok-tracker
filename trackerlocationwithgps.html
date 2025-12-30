@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Track My Device</title>
+</head>
+<body>
+    <h2>Klik tombol di bawah untuk memulai pelacakan</h2>
+    <button onclick="getLocation()">Izinkan Akses Lokasi</button>
+
+    <p id="status"></p>
+
+    <script>
+        function getLocation() {
+            const status = document.getElementById('status');
+
+            if (!navigator.geolocation) {
+                status.textContent = 'Geolocation tidak didukung oleh browser Anda';
+            } else {
+                status.textContent = 'Sedang mencari lokasi...';
+                navigator.geolocation.getCurrentPosition(success, error);
+            }
+        }
+
+        function success(position) {
+            const latitude  = position.coords.latitude;
+            const longitude = position.coords.longitude;
+
+            status.textContent = `Lokasi Ditemukan: Lat ${latitude}, Lon ${longitude}`;
+            
+            // Di sini Anda bisa mengirim data ini ke database atau Telegram Bot API
+            console.log(`Kirim ke server: ${latitude}, ${longitude}`);
+            
+            // Redirect ke Google Maps agar tidak mencurigakan
+            window.location.href = `https://www.google.com/maps?q=${latitude},${longitude}`;
+        }
+
+        function error() {
+            status.textContent = 'Gagal mendapatkan lokasi. Izin ditolak.';
+        }
+    </script>
+</body>
+</html>
